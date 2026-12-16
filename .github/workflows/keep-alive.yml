@@ -8,22 +8,10 @@ on:
 jobs:
   ping:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Check DNS
-        run: |
-          echo "Checking Google DNS"
-          nslookup google.com
-
-          echo "Checking Supabase DNS"
-          nslookup mxcitpznzwybcbaqrxre.supabase.co
-
-          echo "Checking via Cloudflare DNS"
-          nslookup mxcitpznzwybcbaqrxre.supabase.co 1.1.1.1
-
       - name: Ping Supabase project
         run: |
-          curl --fail-with-body -v \
-            -X GET "https://mxcitpznzwybcbaqrxre.supabase.co/rest/v1/" \
+          curl --fail-with-body --show-error \
+            -X GET "https://mxcitpznzwybcbaqrxre.supabase.co/rest/v1/keep_alive?select=id" \
             -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
             -H "Content-Type: application/json"

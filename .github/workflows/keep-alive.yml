@@ -12,6 +12,6 @@ jobs:
     steps:
       - name: Ping Supabase project
         run: |
-          curl -X GET "https://xvcxjbdspefnvwkrhgfp.supabase.co/rest/v1/" \
+          curl -X GET "https://mxcitpznzwybcbaqrxre.supabase.co/rest/v1/" \
             -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
             -H "Content-Type: application/json"
